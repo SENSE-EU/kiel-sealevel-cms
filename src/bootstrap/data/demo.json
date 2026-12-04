@@ -43,7 +43,7 @@
     {
       "sourceId": "HS-01",
       "textRef": "CT-01",
-      "anchor": "hs_1",
+      "anchor": "hs_pile",
       "order": 1,
       "title": {
         "de": "Was hier unten liegt",
@@ -57,7 +57,7 @@
     {
       "sourceId": "HS-02",
       "textRef": "CT-02",
-      "anchor": "hs_2",
+      "anchor": "hs_corrosion",
       "order": 2,
       "title": {
         "de": "Sie bleibt nicht dauerhaft dicht",
@@ -71,7 +71,7 @@
     {
       "sourceId": "HS-03",
       "textRef": "CT-03",
-      "anchor": "hs_3",
+      "anchor": "hs_survey",
       "order": 3,
       "title": {
         "de": "Sie wird lokalisiert",
@@ -85,10 +85,10 @@
     {
       "sourceId": "HS-04",
       "textRef": "CT-04",
-      "anchor": "hs_4",
+      "anchor": "hs_lifting",
       "order": 4,
       "title": {
-        "de": "Sie wird gebprgen",
+        "de": "Sie wird geborgen",
         "en": "Lifting it out"
       },
       "body": {
@@ -99,7 +99,7 @@
     {
       "sourceId": "HS-06",
       "textRef": "CT-06",
-      "anchor": "hs_6",
+      "anchor": "hs_munimar",
       "order": 6,
       "title": {
         "de": "Jemand kümmert sich darum",
