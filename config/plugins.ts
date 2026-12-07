@@ -37,6 +37,11 @@ const config = ({
   },
   upload: {
     config: {
+      // Upload file names carry a random hash and a replaced file gets a new one, so browsers can keep
+      // them for a week instead of asking again on every visit. koa-static takes milliseconds.
+      providerOptions: {
+        localServer: { maxage: 7 * 24 * 60 * 60 * 1000 },
+      },
       security: {
         allowedTypes: allowedMediaTypes,
         deniedTypes,

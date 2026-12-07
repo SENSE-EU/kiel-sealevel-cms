@@ -9,6 +9,10 @@ import {
 import { mapSceneDetail, mapSceneSummary } from "../mappers/scenes";
 import { createScenesService } from "../services/scenes";
 
+// Content changes rarely: browsers and proxies may reuse an answer for a minute, and for five more while
+// they fetch a fresh one in the background. A publish shows up within that time.
+const CACHE_CONTROL = "public, max-age=60, stale-while-revalidate=300";
+
 export default ({ strapi }: { strapi: Core.Strapi }): Core.Controller => {
   const service = createScenesService(strapi);
   const serverUrl = strapi.config.get<string>("server.url", "");
@@ -29,6 +33,7 @@ export default ({ strapi }: { strapi: Core.Strapi }): Core.Controller => {
         ctx.body = SceneListResponseSchema.parse({
           data: scenes.map((scene) => mapSceneSummary(scene, serverUrl)),
         });
+        ctx.set("Cache-Control", CACHE_CONTROL);
       } catch (error) {
         strapi.log.error({
           message: "[public.scenes.list] Failed to list public scenes",
@@ -67,6 +72,7 @@ export default ({ strapi }: { strapi: Core.Strapi }): Core.Controller => {
         ctx.body = SceneDetailResponseSchema.parse({
           data: mapSceneDetail(scene, serverUrl),
         });
+        ctx.set("Cache-Control", CACHE_CONTROL);
       } catch (error) {
         strapi.log.error({
           message: "[public.scenes.detail] Failed to load public scene",

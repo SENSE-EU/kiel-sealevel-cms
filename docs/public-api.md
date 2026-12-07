@@ -25,6 +25,18 @@ already-prefixed paths are returned unchanged. When `server.url` is empty, as
 in local development, `/uploads/...` paths remain root-relative. The public API
 routes themselves remain available directly under `/api/public/...` upstream.
 
+Images also carry their pixel `width` and `height` and, when Strapi made
+smaller copies on upload, `variants`: `{ url, width }` entries, narrowest
+first, for the client's `srcset`. A copy that is no smaller in bytes than the
+original is left out.
+
+## Caching
+
+Successful responses send `Cache-Control: public, max-age=60,
+stale-while-revalidate=300`, so a publish reaches visitors within about a
+minute. Files under `/uploads` are sent with a seven-day `max-age`: their names
+carry a random hash, and a replaced file gets a new name.
+
 ## Errors
 
 Errors use the shared `ApiErrorSchema`:
