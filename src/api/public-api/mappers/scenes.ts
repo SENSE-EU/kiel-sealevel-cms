@@ -16,18 +16,58 @@ function mapMedia(
   }
 
   const baseUrl = serverUrl.replace(/\/+$/, "");
-  const url = media.url?.startsWith("/uploads/")
-    ? `${baseUrl}${media.url}`
-    : media.url;
+  const absolute = <T extends string | null | undefined>(path: T) =>
+    path?.startsWith("/uploads/") ? `${baseUrl}${path}` : path;
 
   return {
-    url,
+    url: absolute(media.url),
     alt: media.alternativeText ?? "",
     caption: media.caption ?? "",
     ...(includeSize && typeof media.size === "number"
       ? { sizeBytes: Math.round(media.size * 1024) }
       : {}),
+    ...imageSizes(media, absolute),
   };
+}
+
+type Format = { url?: string; width?: number; size?: number };
+
+/**
+ * The original's pixel size and the smaller copies Strapi made on upload (thumbnail, small, medium, large),
+ * so the frontend can let the browser pick one. A copy that is no smaller in bytes than the original (a flat
+ * PNG re-encoded can grow) is left out.
+ */
+function imageSizes(media: MediaDocument, absolute: (path: string) => string) {
+  if (!media.mime?.startsWith("image/")) return {};
+  const width = positiveInt(media.width);
+  const height = positiveInt(media.height);
+  const formats = Object.values(
+    (media.formats ?? {}) as Record<string, Format>,
+  );
+  const variants = formats
+    .filter(
+      (format): format is Format & { url: string; width: number } =>
+        typeof format.url === "string" &&
+        positiveInt(format.width) !== undefined &&
+        (width === undefined || format.width! < width) &&
+        (typeof format.size !== "number" ||
+          typeof media.size !== "number" ||
+          format.size < media.size),
+    )
+    .map((format) => ({ url: absolute(format.url), width: format.width }))
+    .sort((left, right) => left.width - right.width);
+
+  return {
+    ...(width !== undefined ? { width } : {}),
+    ...(height !== undefined ? { height } : {}),
+    ...(variants.length > 0 ? { variants } : {}),
+  };
+}
+
+function positiveInt(value: unknown) {
+  return typeof value === "number" && Number.isInteger(value) && value > 0
+    ? value
+    : undefined;
 }
 
 export function mapSceneSummary(

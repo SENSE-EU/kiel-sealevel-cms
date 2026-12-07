@@ -3,6 +3,18 @@ import type { Locale } from "../../../../packages/api-contracts/src";
 
 const sceneUid = "api::scene.scene";
 
+// What an image needs on a card: its text, and its size and smaller copies for `srcset`.
+const IMAGE_FIELDS = [
+  "url",
+  "alternativeText",
+  "caption",
+  "mime",
+  "size",
+  "width",
+  "height",
+  "formats",
+] as const;
+
 export const createScenesService = (strapi: Core.Strapi) => ({
   list(locale: Locale) {
     return strapi.documents(sceneUid).findMany({
@@ -12,7 +24,7 @@ export const createScenesService = (strapi: Core.Strapi) => ({
       status: "published",
       populate: {
         cardImage: {
-          fields: ["url", "alternativeText", "caption"],
+          fields: [...IMAGE_FIELDS],
         },
       },
     });
@@ -26,7 +38,7 @@ export const createScenesService = (strapi: Core.Strapi) => ({
       status: "published",
       populate: {
         cardImage: {
-          fields: ["url", "alternativeText", "caption"],
+          fields: [...IMAGE_FIELDS],
         },
         model: {
           fields: ["url", "size"],
@@ -41,7 +53,7 @@ export const createScenesService = (strapi: Core.Strapi) => ({
           fields: ["documentId", "title", "body", "anchor", "order"],
           populate: {
             image: {
-              fields: ["url", "alternativeText", "caption"],
+              fields: [...IMAGE_FIELDS],
             },
             video: {
               fields: ["url"],
