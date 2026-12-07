@@ -1,4 +1,4 @@
-FROM node:24-alpine
+FROM node:24-alpine AS build
 
 RUN apk add --no-cache \
     build-base \
@@ -16,6 +16,7 @@ RUN npm install -g corepack && corepack enable
 WORKDIR /opt/
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
 RUN pnpm install --frozen-lockfile
 
 ENV PATH=/opt/node_modules/.bin:$PATH
@@ -24,16 +25,44 @@ WORKDIR /opt/app
 
 COPY . .
 
-RUN chown -R node:node /opt/app
-
-USER node
-
 ENV NODE_ENV=production
 
 ARG PUBLIC_URL
 ENV PUBLIC_URL=${PUBLIC_URL}
 
 RUN pnpm build
+
+RUN pnpm --dir /opt prune --prod
+
+FROM node:24-alpine AS runtime
+
+RUN apk add --no-cache vips
+
+WORKDIR /opt/app
+
+RUN chown node:node /opt/app
+
+ENV NODE_ENV=production
+
+ARG PUBLIC_URL
+ENV PUBLIC_URL=${PUBLIC_URL}
+
+COPY --from=build --chown=node:node /opt/app/package.json ./package.json
+
+RUN npm install --global "$(node -p 'require("./package.json").packageManager')" && \
+    npm cache clean --force
+
+ENV PATH=/opt/node_modules/.bin:$PATH
+ENV PNPM_CONFIG_PM_ON_FAIL=ignore
+ENV PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN=false
+
+COPY --from=build --chown=node:node /opt/node_modules /opt/node_modules
+COPY --from=build --chown=node:node /opt/app/tsconfig.json ./tsconfig.json
+COPY --from=build --chown=node:node /opt/app/dist ./dist
+COPY --from=build --chown=node:node /opt/app/public ./public
+COPY --from=build --chown=node:node /opt/app/database ./database
+
+USER node
 
 EXPOSE 1337
 
