@@ -53,6 +53,8 @@ services:
     container_name: azurite-storage
     image: mcr.microsoft.com/azure-storage/azurite:3.38.0
     restart: unless-stopped
+    environment:
+      AZURITE_ACCOUNTS: "${UPLOAD_AZURE_ACCOUNT}:${UPLOAD_AZURE_ACCOUNT_KEY}"
     command:
       [
         "azurite-blob",
