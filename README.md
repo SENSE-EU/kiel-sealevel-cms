@@ -20,6 +20,7 @@ The backend exposes a public REST API consumed by the frontend, with dedicated r
 
 - **Strapi 5** — Headless CMS
 - **PostgreSQL** — Database
+- **Azurite** — Local Azure Blob Storage emulator
 - **TypeScript** — Backend development
 - **pnpm** — Package management
 
@@ -48,6 +49,16 @@ Start Strapi in development mode with automatic reload:
 ```bash
 pnpm run develop
 ```
+
+Run the local stack with Strapi, PostgreSQL, and Azurite:
+
+```bash
+docker compose up --build --remove-orphans
+```
+
+Configure `UPLOAD_PROVIDER` and `UPLOAD_AZURE_*` in `.env` using `.env.example`.
+Azurite's Blob endpoint is `http://localhost:10000`, with files persisted in
+the `azurite-data` volume. The upload container is created on the first upload.
 
 ### Demo content
 

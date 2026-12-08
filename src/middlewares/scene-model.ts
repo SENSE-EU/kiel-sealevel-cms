@@ -1,9 +1,7 @@
-import path from "node:path";
-
 import type { Core, Modules } from "@strapi/strapi";
 import { errors } from "@strapi/utils";
 
-import { isGlbFile } from "../utils/glb";
+import { isStoredGlbFile } from "../utils/glb";
 import { getRelationId } from "../utils/relations";
 
 export function createSceneModelMiddleware(
@@ -34,18 +32,8 @@ export function createSceneModelMiddleware(
               .findOne({ where: { id } })
           : null;
 
-      const uploadsDirectory = path.resolve(
-        strapi.dirs.static.public,
-        "uploads",
-      );
-      const filePath =
-        file && typeof file.hash === "string" && typeof file.ext === "string"
-          ? path.resolve(uploadsDirectory, `${file.hash}${file.ext}`)
-          : null;
       const hasValidGlbContent =
-        filePath !== null &&
-        path.dirname(filePath) === uploadsDirectory &&
-        (await isGlbFile(filePath));
+        file !== null && (await isStoredGlbFile(strapi, file));
 
       if (
         file?.ext !== ".glb" ||

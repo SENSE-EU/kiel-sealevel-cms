@@ -1,9 +1,7 @@
-import path from "node:path";
-
 import type { Core, Data } from "@strapi/strapi";
 
 import demo from "./data/demo.json";
-import { isGlbFile } from "../utils/glb";
+import { isGlbFile, isStoredGlbFile } from "../utils/glb";
 import { prepareDemoFile, uploadDemoFile } from "./upload-demo-file";
 
 const LOCALES = ["de", "en"] as const;
@@ -106,12 +104,7 @@ async function validateStoredModel(strapi: Core.Strapi, file: UploadFile) {
     );
   }
 
-  const uploadsDirectory = path.resolve(strapi.dirs.static.public, "uploads");
-  const filePath = path.resolve(uploadsDirectory, `${file.hash}${file.ext}`);
-  const validContent =
-    path.dirname(filePath) === uploadsDirectory && (await isGlbFile(filePath));
-
-  if (!validContent) {
+  if (!(await isStoredGlbFile(strapi, file))) {
     throw new Error(
       `Media Library file "${MODEL_FILENAME}" is not a valid GLB file`,
     );

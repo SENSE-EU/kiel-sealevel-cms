@@ -24,25 +24,47 @@ const deniedTypes = [
   "application/x-mach-binary",
 ];
 
+const azureUploadProvider = "strapi-provider-upload-azure-storage";
+
 const config = ({
   env,
-}: Core.Config.Shared.ConfigParams): Core.Config.Plugin => ({
-  "users-permissions": {
-    config: {
-      jwtManagement: "refresh",
-      sessions: {
-        httpOnly: true,
+}: Core.Config.Shared.ConfigParams): Core.Config.Plugin => {
+  const uploadProvider = env("UPLOAD_PROVIDER", "local");
+
+  return {
+    "users-permissions": {
+      config: {
+        jwtManagement: "refresh",
+        sessions: {
+          httpOnly: true,
+        },
       },
     },
-  },
-  upload: {
-    config: {
-      security: {
-        allowedTypes: allowedMediaTypes,
-        deniedTypes,
+    upload: {
+      config: {
+        ...(uploadProvider === azureUploadProvider
+          ? {
+              provider: azureUploadProvider,
+              providerOptions: {
+                authType: "default",
+                account: env("UPLOAD_AZURE_ACCOUNT"),
+                accountKey: env("UPLOAD_AZURE_ACCOUNT_KEY"),
+                serviceBaseURL: env("UPLOAD_AZURE_ENDPOINT"),
+                containerName: env("UPLOAD_AZURE_CONTAINER"),
+                cdnBaseURL: env("UPLOAD_AZURE_PUBLIC_URL"),
+                defaultPath: env("UPLOAD_AZURE_PATH"),
+                publicAccessType: "blob",
+                createContainerIfNotExist: "true",
+              },
+            }
+          : {}),
+        security: {
+          allowedTypes: allowedMediaTypes,
+          deniedTypes,
+        },
       },
     },
-  },
-});
+  };
+};
 
 export default config;
