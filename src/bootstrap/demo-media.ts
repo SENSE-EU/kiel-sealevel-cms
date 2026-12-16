@@ -14,16 +14,22 @@ const SCENE_UID = "api::scene.scene";
 const HOTSPOT_UID = "api::hotspot.hotspot";
 const MEDIA_SEED_VERSION = "demo-media-v1";
 
+type Locale = (typeof LOCALES)[number];
 type MediaType = "image" | "video";
 type MediaRelation = Pick<
   Modules.Documents.Params.Data.Input<typeof HOTSPOT_UID>,
-  MediaType
+  "images" | "video"
 >;
 type SelectedMedia = {
   sourceId: string;
   type: MediaType;
   filename: string;
-  caption: string;
+  caption: Record<Locale, string>;
+};
+type MediaAssignment = {
+  documentId: string;
+  image?: { caption: Record<Locale, string>; fileId: number };
+  video?: number;
 };
 
 type PendingUpload = SelectedMedia & PreparedDemoFile;
@@ -41,7 +47,7 @@ function selectFirstMedia() {
               sourceId,
               type,
               filename: selected.filename,
-              caption: selected.caption.de,
+              caption: selected.caption,
             },
           ]
         : [];
@@ -148,8 +154,8 @@ async function prepareLocalUpload(
   }
 
   const prepared = await prepareDemoFile(strapi, media.filename, mimetype, {
-    alternativeText: media.caption,
-    caption: media.caption,
+    alternativeText: media.caption.de,
+    caption: media.caption.de,
   });
 
   return typeof prepared === "string" ? prepared : { ...media, ...prepared };
@@ -176,10 +182,7 @@ export async function seedDemoMediaOnce(strapi: Core.Strapi) {
     demo.hotspots.map((hotspot) => [hotspot.sourceId, hotspot]),
   );
   const selectedMedia = selectFirstMedia();
-  const assignments = new Map<
-    string,
-    { documentId: string; relations: MediaRelation }
-  >();
+  const assignments = new Map<string, MediaAssignment>();
   const mediaIds = new Map<string, number>();
   const pendingUploads: PendingUpload[] = [];
   const pendingReasons: string[] = [];
@@ -205,7 +208,7 @@ export async function seedDemoMediaOnce(strapi: Core.Strapi) {
       continue;
     }
 
-    assignments.set(sourceId, { documentId, relations: {} });
+    assignments.set(sourceId, { documentId });
   }
 
   for (const media of selectedMedia) {
@@ -244,7 +247,7 @@ export async function seedDemoMediaOnce(strapi: Core.Strapi) {
     mediaIds.set(getMediaKey(media.filename, media.type), fileId);
   }
 
-  for (const { sourceId, type, filename } of selectedMedia) {
+  for (const { sourceId, type, filename, caption } of selectedMedia) {
     const assignment = assignments.get(sourceId);
     const fileId = mediaIds.get(getMediaKey(filename, type));
 
@@ -255,16 +258,31 @@ export async function seedDemoMediaOnce(strapi: Core.Strapi) {
     }
 
     if (type === "image") {
-      assignment.relations.image = [fileId];
+      assignment.image = { caption, fileId };
     } else {
-      assignment.relations.video = fileId;
+      assignment.video = fileId;
     }
   }
 
   const hotspots = strapi.documents(HOTSPOT_UID);
 
-  for (const { documentId, relations } of assignments.values()) {
+  for (const { documentId, image, video } of assignments.values()) {
     for (const locale of LOCALES) {
+      const relations: MediaRelation = {
+        ...(image
+          ? {
+              images: [
+                {
+                  alternativeText: image.caption[locale],
+                  caption: image.caption[locale],
+                  image: image.fileId,
+                },
+              ],
+            }
+          : {}),
+        ...(video ? { video } : {}),
+      };
+
       await hotspots.update({
         documentId,
         locale,

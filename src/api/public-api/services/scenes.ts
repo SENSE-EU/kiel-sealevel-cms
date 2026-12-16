@@ -40,8 +40,13 @@ export const createScenesService = (strapi: Core.Strapi) => ({
         hotspots: {
           fields: ["documentId", "title", "body", "anchor", "order"],
           populate: {
-            image: {
-              fields: ["url", "alternativeText", "caption"],
+            images: {
+              fields: ["caption", "alternativeText"],
+              populate: {
+                image: {
+                  fields: ["url"],
+                },
+              },
             },
             video: {
               fields: ["url"],
