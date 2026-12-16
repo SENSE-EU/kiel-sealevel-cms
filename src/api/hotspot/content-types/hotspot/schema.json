@@ -35,10 +35,15 @@
         }
       }
     },
-    "image": {
-      "type": "media",
-      "multiple": true,
-      "allowedTypes": ["images"]
+    "images": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.image",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
     },
     "video": {
       "type": "media",

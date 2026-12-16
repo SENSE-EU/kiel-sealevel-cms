@@ -61,9 +61,19 @@ export function mapSceneDetail(scene: SceneDetailDocument, serverUrl: string) {
     hotspots: [...(scene.hotspots ?? [])]
       .sort((left, right) => (left.order ?? 0) - (right.order ?? 0))
       .map((hotspot) => {
-        const images = (hotspot.image ?? []).map((image) =>
-          mapMedia(image, serverUrl),
-        );
+        const images = (hotspot.images ?? []).flatMap((item) => {
+          const image = mapMedia(item.image, serverUrl);
+
+          return image
+            ? [
+                {
+                  ...image,
+                  alt: item.alternativeText ?? "",
+                  caption: item.caption ?? "",
+                },
+              ]
+            : [];
+        });
 
         return {
           id: hotspot.documentId,
