@@ -7,7 +7,7 @@
     "heading": {
       "type": "string",
       "required": true,
-      "maxLength": 100
+      "maxLength": 40
     },
     "partners": {
       "type": "component",

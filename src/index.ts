@@ -8,10 +8,12 @@ import { migrateHotspotImagesOnce } from "./bootstrap/hotspot-images";
 import { configureImageComponent } from "./bootstrap/image-component";
 import { configureLocales } from "./bootstrap/locales";
 import { seedSiteSettingsOnce } from "./bootstrap/site-settings";
+import { createPageContentMiddleware } from "./middlewares/page-content";
 import { createSceneModelMiddleware } from "./middlewares/scene-model";
 
 export default {
   register({ strapi }: { strapi: Core.Strapi }) {
+    strapi.documents.use(createPageContentMiddleware(strapi));
     strapi.documents.use(createSceneModelMiddleware(strapi));
   },
 
