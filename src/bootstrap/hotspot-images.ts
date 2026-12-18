@@ -24,16 +24,9 @@ const snapshotSchema = z.object({
 
 export async function migrateHotspotImagesOnce(strapi: Core.Strapi) {
   const store = strapi.store({ type: "core", name: "content-migrations" });
-
-  if ((await store.get({ key: MIGRATION_VERSION })) === true) {
-    await store.delete({ key: SNAPSHOT_KEY });
-    return;
-  }
-
   const storedSnapshot = await store.get({ key: SNAPSHOT_KEY });
 
-  if (storedSnapshot === null) {
-    await store.set({ key: MIGRATION_VERSION, value: true });
+  if (storedSnapshot === null || storedSnapshot === undefined) {
     return;
   }
 

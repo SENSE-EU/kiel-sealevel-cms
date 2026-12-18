@@ -1,34 +1,8 @@
-import type { Data } from "@strapi/strapi";
 import type {
   SceneDetailDocument,
   SceneSummaryDocument,
 } from "../services/scenes";
-
-type MediaDocument = Data.ContentType<"plugin::upload.file">;
-
-function mapMedia(
-  media: MediaDocument | null | undefined,
-  serverUrl: string,
-  includeSize = false,
-) {
-  if (!media) {
-    return null;
-  }
-
-  const baseUrl = serverUrl.replace(/\/+$/, "");
-  const url = media.url?.startsWith("/uploads/")
-    ? `${baseUrl}${media.url}`
-    : media.url;
-
-  return {
-    url,
-    alt: media.alternativeText ?? "",
-    caption: media.caption ?? "",
-    ...(includeSize && typeof media.size === "number"
-      ? { sizeBytes: Math.round(media.size * 1024) }
-      : {}),
-  };
-}
+import { mapMedia } from "./media";
 
 export function mapSceneSummary(
   scene: SceneSummaryDocument,
@@ -39,6 +13,7 @@ export function mapSceneSummary(
     slug: scene.slug,
     title: scene.title,
     teaser: scene.teaser ?? "",
+    active: scene.active ?? false,
     cardImage: mapMedia(scene.cardImage, serverUrl),
   };
 }
@@ -46,6 +21,7 @@ export function mapSceneSummary(
 export function mapSceneDetail(scene: SceneDetailDocument, serverUrl: string) {
   return {
     ...mapSceneSummary(scene, serverUrl),
+    badge: scene.badge ?? "",
     model: mapMedia(scene.model, serverUrl, true),
     startViewpointId: scene.startViewpoint?.documentId ?? null,
     credits: scene.credits ?? "",

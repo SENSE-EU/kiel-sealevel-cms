@@ -1,0 +1,20 @@
+{
+  "de": {
+    "landingTitle": "Tauchen Sie ein in die Kieler Förde",
+    "landingDescription": "Entdecken Sie drei Unterwasserszenen aus der Förde: Munition am Meeresboden, eine Seegraswiese im Wandel durch steigende Temperaturen und Steinriffe, die einst abgebaut wurden.",
+    "navigation": [{ "label": "Über uns" }],
+    "footerLinks": [
+      { "label": "Quellcode auf GitHub", "url": "https://github.com/" },
+      { "label": "Partner", "url": "/about#partner" }
+    ]
+  },
+  "en": {
+    "landingTitle": "Dive into Kiel's waters",
+    "landingDescription": "Discover three underwater scenes from Kiel Fjord: ammunition on the seafloor, a seagrass meadow changing in response to rising temperatures, and rocky reefs that were once removed for their stone.",
+    "navigation": [{ "label": "About" }],
+    "footerLinks": [
+      { "label": "Open source on Github", "url": "https://github.com/" },
+      { "label": "Partners", "url": "/about#partners" }
+    ]
+  }
+}
