@@ -10,7 +10,7 @@ export interface PagesContentCard extends Struct.ComponentSchema {
     heading: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
-        maxLength: 100;
+        maxLength: 40;
       }>;
     link: Schema.Attribute.Component<"shared.link", false>;
   };
@@ -25,7 +25,7 @@ export interface PagesPartners extends Struct.ComponentSchema {
     heading: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
-        maxLength: 100;
+        maxLength: 40;
       }>;
     partners: Schema.Attribute.Component<"shared.partner", true>;
   };
@@ -72,13 +72,13 @@ export interface SharedPartner extends Struct.ComponentSchema {
       }>;
     description: Schema.Attribute.Text &
       Schema.Attribute.SetMinMaxLength<{
-        maxLength: 200;
+        maxLength: 350;
       }>;
     logo: Schema.Attribute.Media<"images">;
     name: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
-        maxLength: 100;
+        maxLength: 40;
       }>;
     url: Schema.Attribute.String;
   };
