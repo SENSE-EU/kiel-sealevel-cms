@@ -74,6 +74,7 @@ export async function mapPage(
         type: "content-card" as const,
         heading: section.heading,
         body: section.body,
+        fullWidth: section.fullWidth ?? false,
         link: await mapLink(section.link, locale, publishedPage),
       });
       continue;

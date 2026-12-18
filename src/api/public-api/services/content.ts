@@ -51,7 +51,7 @@ export const createContentService = (strapi: Core.Strapi) => ({
         content: {
           on: {
             "pages.content-card": {
-              fields: ["heading", "body"],
+              fields: ["heading", "body", "fullWidth"],
               populate: {
                 link: {
                   fields: ["label", "url"],
