@@ -34,6 +34,15 @@
     },
     "teaser": {
       "type": "text",
+      "maxLength": 300,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "badge": {
+      "type": "blocks",
       "pluginOptions": {
         "i18n": {
           "localized": true
@@ -45,10 +54,13 @@
       "multiple": false,
       "allowedTypes": ["images"]
     },
+    "active": {
+      "type": "boolean",
+      "default": false
+    },
     "model": {
       "type": "media",
       "multiple": false,
-      "required": true,
       "allowedTypes": ["files"]
     },
     "startViewpoint": {

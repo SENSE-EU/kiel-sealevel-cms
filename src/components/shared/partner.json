@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_shared_partners",
+  "info": {
+    "displayName": "Partner"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "alternativeText": {
+      "type": "string",
+      "maxLength": 260
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 200
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

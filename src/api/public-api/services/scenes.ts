@@ -6,13 +6,20 @@ const sceneUid = "api::scene.scene";
 export const createScenesService = (strapi: Core.Strapi) => ({
   list(locale: Locale) {
     return strapi.documents(sceneUid).findMany({
-      fields: ["documentId", "slug", "title", "teaser"],
+      fields: ["documentId", "slug", "title", "teaser", "active"],
       locale,
       sort: ["slug:asc"],
       status: "published",
       populate: {
         cardImage: {
-          fields: ["url", "alternativeText", "caption"],
+          fields: [
+            "url",
+            "alternativeText",
+            "caption",
+            "width",
+            "height",
+            "formats",
+          ],
         },
       },
     });
@@ -20,13 +27,28 @@ export const createScenesService = (strapi: Core.Strapi) => ({
 
   detail(slug: string, locale: Locale) {
     return strapi.documents(sceneUid).findFirst({
-      fields: ["documentId", "slug", "title", "teaser", "credits"],
+      fields: [
+        "documentId",
+        "slug",
+        "title",
+        "teaser",
+        "credits",
+        "active",
+        "badge",
+      ],
       filters: { slug },
       locale,
       status: "published",
       populate: {
         cardImage: {
-          fields: ["url", "alternativeText", "caption"],
+          fields: [
+            "url",
+            "alternativeText",
+            "caption",
+            "width",
+            "height",
+            "formats",
+          ],
         },
         model: {
           fields: ["url", "size"],
@@ -44,7 +66,7 @@ export const createScenesService = (strapi: Core.Strapi) => ({
               fields: ["caption", "alternativeText"],
               populate: {
                 image: {
-                  fields: ["url"],
+                  fields: ["url", "width", "height", "formats"],
                 },
               },
             },

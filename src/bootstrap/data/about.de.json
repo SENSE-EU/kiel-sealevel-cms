@@ -1,0 +1,152 @@
+{
+  "title": "Über uns",
+  "slug": "about",
+  "content": [
+    {
+      "__component": "pages.content-card",
+      "heading": "Worum es hier geht",
+      "body": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer quam magna, egestas in mauris pharetra, pretium ullamcorper neque. Donec consequat placerat nunc non dignissim. Ut malesuada magna nec accumsan placerat. Pellentesque condimentum lorem ante, eu suscipit nisi malesuada eu. In faucibus vehicula varius. Vivamus dignissim, justo vel porttitor tincidunt, odio sem dictum ipsum, sed feugiat nibh lectus mattis quam. Donec pulvinar consequat nibh, nec tempor nisi eleifend vitae. Curabitur molestie enim ut nisi consectetur mattis. Aenean condimentum sodales tellus ac sodales. Integer vel sem nunc. Donec eget dapibus lacus. Curabitur nec convallis massa. Aenean vitae feugiat ipsum, sit amet varius sem. Pellentesque semper diam et ultrices vestibulum. Fusce ultricies sollicitudin hendrerit. Ut quis enim facilisis, consequat lacus a, tempus quam."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [{ "type": "text", "text": "" }]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Donec ullamcorper rutrum sapien in gravida. Cras pretium in nunc eu tristique. Duis nunc sapien, efficitur non libero nec, scelerisque finibus lorem. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce arcu metus, malesuada in rutrum vel, condimentum a orci. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Aliquam erat volutpat. Suspendisse ut placerat nunc. Curabitur ac ante justo. Duis vulputate justo diam, vel vestibulum odio accumsan in. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Duis venenatis mauris ac nisi vestibulum fringilla. Donec ut lorem quis tortor fringilla porttitor eget vitae sem. Suspendisse tempor ullamcorper ligula at tempus."
+            }
+          ]
+        }
+      ],
+      "link": {
+        "label": "Quellcode auf GitHub",
+        "url": "https://github.com"
+      }
+    },
+    {
+      "__component": "pages.content-card",
+      "heading": "Das SENSE-Projekt",
+      "body": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer quam magna, egestas in mauris pharetra, pretium ullamcorper neque. Donec consequat placerat nunc non dignissim. Ut malesuada magna nec accumsan placerat. Pellentesque condimentum lorem ante, eu suscipit nisi malesuada eu. In faucibus vehicula varius. Vivamus dignissim, justo vel porttitor tincidunt, odio sem dictum ipsum, sed feugiat nibh lectus mattis quam. Donec pulvinar consequat nibh, nec tempor nisi eleifend vitae. Curabitur molestie enim ut nisi consectetur mattis. Aenean condimentum sodales tellus ac sodales. Integer vel sem nunc. Donec eget dapibus lacus. Curabitur nec convallis massa. Aenean vitae feugiat ipsum, sit amet varius sem. Pellentesque semper diam et ultrices vestibulum. Fusce ultricies sollicitudin hendrerit. Ut quis enim facilisis, consequat lacus a, tempus quam."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [{ "type": "text", "text": "" }]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Donec ullamcorper rutrum sapien in gravida. Cras pretium in nunc eu tristique. Duis nunc sapien, efficitur non libero nec, scelerisque finibus lorem. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce arcu metus, malesuada in rutrum vel, condimentum a orci. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Aliquam erat volutpat. Suspendisse ut placerat nunc. Curabitur ac ante justo. Duis vulputate justo diam, vel vestibulum odio accumsan in. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Duis venenatis mauris ac nisi vestibulum fringilla. Donec ut lorem quis tortor fringilla porttitor eget vitae sem. Suspendisse tempor ullamcorper ligula at tempus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__component": "pages.partners",
+      "heading": "Partner",
+      "partners": [
+        {
+          "name": "Stadt Kiel",
+          "alternativeText": "",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer quam magna, egestas in mauris pharetra, pretium ullamcorper neque. ",
+          "url": null
+        },
+        {
+          "name": "GEOMAR",
+          "alternativeText": "",
+          "description": "",
+          "url": null
+        },
+        {
+          "name": "Drees & Sommer",
+          "alternativeText": "",
+          "description": "",
+          "url": null
+        },
+        {
+          "name": "Weitere Partner",
+          "alternativeText": "",
+          "description": "",
+          "url": null
+        }
+      ]
+    },
+    {
+      "__component": "pages.content-card",
+      "heading": "Fragen?",
+      "body": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer quam magna, egestas in mauris pharetra, pretium ullamcorper neque. Donec consequat placerat nunc non dignissim. Ut malesuada magna nec accumsan placerat. Pellentesque condimentum lorem ante, eu suscipit nisi malesuada eu. In faucibus vehicula varius. Vivamus dignissim, justo vel porttitor tincidunt, odio sem dictum ipsum, sed feugiat nibh lectus mattis quam. Donec pulvinar consequat nibh, nec tempor nisi eleifend vitae. Curabitur molestie enim ut nisi consectetur mattis. Aenean condimentum sodales tellus ac sodales. Integer vel sem nunc. Donec eget dapibus lacus. Curabitur nec convallis massa. Aenean vitae feugiat ipsum, sit amet varius sem. Pellentesque semper diam et ultrices vestibulum. Fusce ultricies sollicitudin hendrerit. Ut quis enim facilisis, consequat lacus a, tempus quam."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [{ "type": "text", "text": "" }]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Donec ullamcorper rutrum sapien in gravida. Cras pretium in nunc eu tristique. Duis nunc sapien, efficitur non libero nec, scelerisque finibus lorem. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce arcu metus, malesuada in rutrum vel, condimentum a orci. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Aliquam erat volutpat. Suspendisse ut placerat nunc. Curabitur ac ante justo. Duis vulputate justo diam, vel vestibulum odio accumsan in. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Duis venenatis mauris ac nisi vestibulum fringilla. Donec ut lorem quis tortor fringilla porttitor eget vitae sem. Suspendisse tempor ullamcorper ligula at tempus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__component": "pages.content-card",
+      "heading": "Quellenangaben, Bildrechte und Datenschutz",
+      "body": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer quam magna, egestas in mauris pharetra, pretium ullamcorper neque. Donec consequat placerat nunc non dignissim. Ut malesuada magna nec accumsan placerat. Pellentesque condimentum lorem ante, eu suscipit nisi malesuada eu. In faucibus vehicula varius. Vivamus dignissim, justo vel porttitor tincidunt, odio sem dictum ipsum, sed feugiat nibh lectus mattis quam. Donec pulvinar consequat nibh, nec tempor nisi eleifend vitae. Curabitur molestie enim ut nisi consectetur mattis. Aenean condimentum sodales tellus ac sodales. Integer vel sem nunc. Donec eget dapibus lacus. Curabitur nec convallis massa. Aenean vitae feugiat ipsum, sit amet varius sem. Pellentesque semper diam et ultrices vestibulum. Fusce ultricies sollicitudin hendrerit. Ut quis enim facilisis, consequat lacus a, tempus quam."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [{ "type": "text", "text": "" }]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Donec ullamcorper rutrum sapien in gravida. Cras pretium in nunc eu tristique. Duis nunc sapien, efficitur non libero nec, scelerisque finibus lorem. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce arcu metus, malesuada in rutrum vel, condimentum a orci. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Aliquam erat volutpat. Suspendisse ut placerat nunc. Curabitur ac ante justo. Duis vulputate justo diam, vel vestibulum odio accumsan in. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Duis venenatis mauris ac nisi vestibulum fringilla. Donec ut lorem quis tortor fringilla porttitor eget vitae sem. Suspendisse tempor ullamcorper ligula at tempus."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

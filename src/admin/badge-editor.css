@@ -1,0 +1,8 @@
+/*
+ * Scene has a single Blocks field: badge. Keep its inline editor compact while
+ * retaining Strapi's native toolbar, scrolling, and expanded modal editor.
+ */
+body:has(a[aria-current="page"][href*="/collection-types/api::scene.scene"])
+  div[aria-describedby]:has(> [role="toolbar"]):not([role="dialog"] *) {
+  height: 180px;
+}

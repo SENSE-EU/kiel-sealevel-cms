@@ -1,5 +1,5 @@
 import type { Core, Modules } from "@strapi/strapi";
-import { errors } from "@strapi/utils";
+import { errors, parseType } from "@strapi/utils";
 
 import { isStoredGlbFile } from "../utils/glb";
 import { getRelationId } from "../utils/relations";
@@ -15,12 +15,46 @@ export function createSceneModelMiddleware(
       }
 
       const data = params.data;
-      if (!data) {
-        return next();
+      const existingScene =
+        action === "update" || action === "clone"
+          ? await strapi.documents("api::scene.scene").findOne({
+              documentId: params.documentId,
+              locale: params.locale,
+              populate: ["model"],
+            })
+          : null;
+
+      const fallbackScene =
+        existingScene === null &&
+        (action === "update" || action === "clone") &&
+        params.locale !== undefined
+          ? await strapi.documents("api::scene.scene").findOne({
+              documentId: params.documentId,
+              populate: ["model"],
+            })
+          : null;
+
+      const currentScene = existingScene ?? fallbackScene;
+      const hasActiveInput = data?.active !== undefined;
+      const active = hasActiveInput
+        ? parseType({ type: "boolean", value: data?.active })
+        : (currentScene?.active ?? false);
+      const hasModelInput = data?.model !== undefined;
+      const model = hasModelInput ? data?.model : currentScene?.model;
+
+      if (active && (model === undefined || model === null)) {
+        const message = "Scene model is required when the scene is active";
+        throw new errors.ValidationError(message, {
+          errors: [{ path: ["model"], message, name: "ValidationError" }],
+        });
       }
 
-      const model = data.model;
-      if (model === undefined) {
+      const shouldValidateModel =
+        model !== undefined &&
+        model !== null &&
+        (hasModelInput || (active && (action === "clone" || hasActiveInput)));
+
+      if (!shouldValidateModel) {
         return next();
       }
 

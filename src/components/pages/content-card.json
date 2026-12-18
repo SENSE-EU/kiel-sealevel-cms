@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_pages_content_cards",
+  "info": {
+    "displayName": "Content card"
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "body": {
+      "type": "blocks",
+      "required": true
+    },
+    "link": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.link"
+    }
+  }
+}
