@@ -13,6 +13,10 @@
       "type": "blocks",
       "required": true
     },
+    "fullWidth": {
+      "type": "boolean",
+      "default": false
+    },
     "link": {
       "type": "component",
       "repeatable": false,
